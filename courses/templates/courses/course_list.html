@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Courses · Coursework{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Catalog</span>
+      <h1>All courses</h1>
+      <p>Browse, search, or filter the current course list.</p>
+    </div>
+  </div>
+
+  <form class="filter-bar" method="get">
+    <div class="field" style="flex: 2; min-width: 200px;">
+      <label for="q">Search by title</label>
+      <input type="text" id="q" name="q" value="{{ query }}" placeholder="e.g. Introduction to...">
+    </div>
+    <div class="field">
+      <label for="instructor">Instructor</label>
+      <select id="instructor" name="instructor" class="form-select">
+        <option value="">All instructors</option>
+        {% for instructor in instructors %}
+          <option value="{{ instructor.id }}" {% if selected_instructor == instructor.id|stringformat:"s" %}selected{% endif %}>{{ instructor.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category" name="category" class="form-select">
+        <option value="">All categories</option>
+        {% for category in categories %}
+          <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="actions">
+      <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+      <a href="{% url 'courses:course_list' %}" class="btn btn-secondary btn-sm">Reset</a>
+    </div>
+  </form>
+
+  {% if courses %}
+    <div class="course-grid">
+      {% for course in courses %}
+        <div class="course-card">
+          {% if course.category %}<span class="chip">{{ course.category.name }}</span>{% endif %}
+          <h3><a href="{% url 'courses:course_detail' course.pk %}">{{ course.title }}</a></h3>
+          <div class="meta">
+            Taught by
+            <a href="{% url 'courses:instructor_detail' course.instructor.pk %}">{{ course.instructor.name }}</a>
+            &middot; {{ course.enrolled_count }} enrolled
+          </div>
+          {% if course.description %}<div class="desc">{{ course.description }}</div>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p><strong>No courses match yet.</strong></p>
+      <p>Try clearing your search or filters, or check back once courses have been added in the Admin.</p>
+    </div>
+  {% endif %}
+{% endblock %}

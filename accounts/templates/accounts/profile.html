@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile · Coursework{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Account</span>
+      <h1>{{ user.get_full_name|default:user.username }}</h1>
+      <p>{{ user.email }}</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'enrollments:enroll' %}">Enroll in a course</a>
+  </div>
+
+  <h2 style="font-size:1.2rem;">My enrollments</h2>
+  {% if enrollments %}
+    <table class="roster">
+      <thead>
+        <tr><th>Course</th><th>Instructor</th><th>Enrolled on</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for enrollment in enrollments %}
+          <tr>
+            <td><a href="{% url 'courses:course_detail' enrollment.course.pk %}">{{ enrollment.course.title }}</a></td>
+            <td>{{ enrollment.course.instructor.name }}</td>
+            <td>{{ enrollment.enrolled_at|date:"M j, Y" }}</td>
+            <td>
+              <div class="row-actions">
+                <a class="btn btn-secondary btn-sm" href="{% url 'enrollments:enrollment_edit' enrollment.pk %}">Edit</a>
+                <a class="btn btn-danger btn-sm" href="{% url 'enrollments:enrollment_cancel' enrollment.pk %}">Cancel</a>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty-state">
+      <p><strong>You're not enrolled in anything yet.</strong></p>
+      <p><a href="{% url 'enrollments:enroll' %}">Enroll in your first course</a> or browse the <a href="{% url 'courses:course_list' %}">course catalog</a>.</p>
+    </div>
+  {% endif %}
+{% endblock %}

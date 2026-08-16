@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Cancel enrollment · Coursework{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Enrollment</span>
+      <h1>Cancel enrollment?</h1>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <p>You're about to cancel your enrollment in <strong>{{ enrollment.course.title }}</strong>.</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Yes, cancel it</button>
+      <a href="{% url 'accounts:profile' %}" class="btn btn-secondary">Keep it</a>
+    </form>
+  </div>
+{% endblock %}

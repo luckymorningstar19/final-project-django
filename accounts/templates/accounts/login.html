@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Log in · Coursework{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Account</span>
+      <h1>Log in</h1>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+    <p class="muted" style="margin-top:1rem;">
+      New here? <a href="{% url 'accounts:register' %}">Create an account</a>
+    </p>
+  </div>
+{% endblock %}
